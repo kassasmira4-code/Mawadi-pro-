@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mawadi-Pro ERP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f0f2f8;min-height:100vh}
+#A{position:fixed;inset:0;background:#1e3a8a;display:flex;align-items:center;justify-content:center;padding:20px}
+.lc{background:#fff;border-radius:16px;padding:36px 28px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.lc h2{font-size:20px;color:#1e293b;margin-bottom:4px}
+.lc p{font-size:12px;color:#94a3b8;margin-bottom:24px}
+.lc input{display:block;width:100%;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:14px;margin-bottom:12px;outline:none;font-family:Arial}
+.lc input:focus{border-color:#3d5af1}
+.lc button{width:100%;padding:12px;background:#3d5af1;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;font-family:Arial}
+.hint{margin-top:10px;font-size:11px;color:#94a3b8}
+#B{display:none}
+.top{background:#fff;border-bottom:1px solid #e2e8f0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:sticky;top:0;z-index:50}
+.brand{font-size:15px;font-weight:800;color:#1e293b}
+.brand span{color:#3d5af1}
+.slbl{flex:1;text-align:center;font-size:13px;font-weight:700;padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ibt{width:34px;height:34px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:14px;margin-left:4px}
+.tabs{display:flex;background:#fff;border-bottom:1px solid #e2e8f0;overflow-x:auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:12px 13px;font-size:11px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;color:#94a3b8;white-space:nowrap}
+.tab.on{color:#3d5af1;border-bottom-color:#3d5af1}
+.main{max-width:900px;margin:0 auto;padding:14px 12px}
+.pn{display:none}.pn.on{display:block}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.sc{background:#fff;border-radius:12px;padding:14px;border:1px solid #e2e8f0}
+.sl{font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:4px}
+.sv{font-size:22px;font-weight:900;color:#3d5af1}
+.svg{color:#22c55e}.svr{color:#ef4444}.svc{color:#06b6d4}
+.card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:12px;overflow:hidden}
+.ch{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f1f5f9}
+.ct{font-size:13px;font-weight:700;color:#1e293b}
+.cb{padding:13px 15px}
+.inp{flex:1;min-width:90px;padding:9px 11px;border:1.5px solid #e2e8f0;border-radius:7px;font-size:13px;background:#f8fafc;color:#1e293b;outline:none;font-family:Arial}
+.inp:focus{border-color:#3d5af1;background:#fff}
+.row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.btn{padding:8px 12px;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:Arial}
+.bb{background:#3d5af1;color:#fff}.bg{background:#22c55e;color:#fff}
+.br{background:#ef4444;color:#fff}.bgr{background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0}
+.bgh{background:transparent;color:#64748b;border:1px solid #e2e8f0}
+.bfull{width:100%;justify-content:center;padding:11px;font-size:13px;margin-top:6px}
+.tw{overflow-x:auto;border-radius:7px;border:1px solid #e2e8f0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#3d5af1;color:#fff;padding:9px 10px;text-align:center;font-size:11px;white-space:nowrap}
+td{padding:8px 10px;text-align:center;border-bottom:1px solid #f1f5f9;color:#1e293b}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f8fafc}
+tr.low td{background:#fef9e7!important}
+tr.none td{background:#fef2f2!important}
+.bdg{display:inline-block;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700}
+.bdb{background:#e8ecfd;color:#3d5af1}.bdgr{background:#f1f5f9;color:#64748b}
+.bdgg{color:#22c55e;font-weight:700}.bdgy{background:#fef3c7;color:#92400e}.bdgrd{background:#fee2e2;color:#991b1b}
+.qw{display:inline-flex;align-items:center;gap:3px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:1px}
+.qb{width:22px;height:22px;border-radius:4px;border:none;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.qm{background:#fee2e2;color:#ef4444}.qp{background:#dcfce7;color:#22c55e}
+.qn{min-width:24px;text-align:center;font-weight:700;font-size:12px}
+.act{display:flex;gap:3px;justify-content:center}
+.ab{width:26px;height:26px;border-radius:5px;border:none;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center}
+.ae{background:#fef3c7}.ad{background:#fee2e2}.av{background:#e0f2fe}
+.irow{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #f1f5f9}
+.irow:last-child{border-bottom:none}
+.itot{background:#e8ecfd;border-radius:8px;padding:12px 14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.cc{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:11px 13px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.chip{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;border:2px solid transparent}
+.bw{margin-bottom:9px}.bl{font-size:11px;color:#475569;margin-bottom:3px;display:flex;justify-content:space-between}
+.bt{background:#f1f5f9;border-radius:3px;height:13px;overflow:hidden}
+.bf{height:100%;border-radius:3px}
+#PM{display:none;position:fixed;inset:0;background:#f0f2f8;z-index:100;overflow-y:auto}
+.mtop{background:#fff;border-bottom:1px solid #e2e8f0;padding:12px 14px;display:flex;align-items:center;gap:8px;position:sticky;top:0}
+#PA{background:#fff;width:210mm;min-height:290mm;margin:0 auto 16px;padding:14mm;box-sizing:border-box;color:#000;font-family:Arial}
+#IP{background:#fff;width:210mm;margin:0 auto;padding:12mm;box-sizing:border-box;color:#000;font-family:Arial;position:absolute;left:-9999px;top:0}
+.ph{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #3d5af1;padding-bottom:12px;margin-bottom:16px}
+.plogo{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.pshop{font-size:18px;font-weight:800;color:#3d5af1}
+.pban{text-align:center;background:#3d5af1;color:#fff;padding:9px;border-radius:6px;margin-bottom:14px;font-size:14px;font-weight:700}
+.psup{font-size:11px;font-weight:700;color:#333;margin-bottom:9px;padding:6px 9px;background:#f0f2f8;border-radius:5px;border-right:4px solid #3d5af1}
+.ptbl{width:100%;border-collapse:collapse}
+.ptbl th{background:#f0f2f8;border:1px solid #ddd;padding:7px;font-size:11px}
+.ptbl td{border:1px solid #ddd;padding:7px;font-size:11px;color:#333}
+.iptbl{width:100%;border-collapse:collapse;margin-top:8px}
+.iptbl th{background:#3d5af1;color:#fff;padding:8px 10px;font-size:11px}
+.iptbl td{border-bottom:1px solid #eee;padding:8px 10px;font-size:11px;color:#333;text-align:center}
+.iptbl tfoot td{background:#3d5af1;color:#fff;font-weight:900;font-size:13px}
+.ipinfo{display:flex;gap:14px;margin:12px 0;padding:10px;background:#f8f9ff;border-radius:6px;border:1px solid #e0e5ff;font-size:11px}
+.ipinfo div{flex:1}
+.emp{text-align:center;padding:28px 14px;color:#94a3b8}
+.empi{font-size:32px;margin-bottom:8px}
+.toast{position:fixed;bottom:14px;right:12px;padding:10px 16px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;z-index:9999;opacity:0;transform:translateY(6px);transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.tg{background:#22c55e}.tr2{background:#ef4444}.tb{background:#3d5af1}.to{background:#f59e0b}
+#reader{display:none;border-radius:8px;overflow:hidden;margin-bottom:10px;border:2px solid #3d5af1;background:#000}
+@media(max-width:480px){#PA,#IP{width:100%;padding:8px;min-height:auto}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="T"></div>
+
+<div id="A">
+  <div class="lc">
+    <div style="font-size:42px;margin-bottom:12px">📦</div>
+    <h2>Mawadi-Pro ERP</h2>
+    <p>نظام إدارة المخزون المتكامل</p>
+    <input id="U" placeholder="المستخدم" autocomplete="username">
+    <input id="P" type="password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')gLogin()">
+    <button onclick="gLogin()">تسجيل الدخول</button>
+    <div class="hint">admin / 1234</div>
+  </div>
+</div>
+
+<div id="B">
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:8px">
+      <img id="LI" style="width:34px;height:34px;border-radius:9px;object-fit:cover;cursor:pointer;border:2px solid #e2e8f0" src="https://cdn-icons-png.flaticon.com/512/1162/1162456.png" onclick="document.getElementById('FL').click()">
+      <input type="file" id="FL" style="display:none" accept="image/*" onchange="upLogo()">
+      <span class="brand">Mawadi<span>-Pro</span></span>
+    </div>
+    <span class="slbl" id="SN"></span>
+    <div>
+      <span class="ibt" onclick="chgPass()">🔑</span>
+      <span class="ibt" onclick="gLogout()">🚪</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on" onclick="gTab('inv')">📦 المخزون</div>
+    <div class="tab" onclick="gTab('pri')">💰 الأسعار</div>
+    <div class="tab" onclick="gTab('cli')">👥 الزبائن</div>
+    <div class="tab" onclick="gTab('inv2')">🧾 الفواتير</div>
+    <div class="tab" onclick="gTab('rep')">📊 التقارير</div>
+    <div class="tab" onclick="gTab('alt')">🔔 التنبيهات</div>
+    <div class="tab" onclick="gTab('cfg')">⚙️ الإعدادات</div>
+  </div>
+
+  <div class="main">
+
+    <div class="pn on" id="pn-inv">
+      <div class="sg">
+        <div class="sc"><div class="sl">إجمالي المواد</div><div class="sv" id="s1">0</div></div>
+        <div class="sc"><div class="sl">متاحة</div><div class="sv svg" id="s2">0</div></div>
+        <div class="sc"><div class="sl">نافد</div><div class="sv svr" id="s3">0</div></div>
+        <div class="sc"><div class="sl">قيمة المخزون</div><div class="sv svc" id="s4">0</div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct">📦 إضافة مادة</span>
+          <div><button class="btn bg" id="bS1" onclick="stScan()">📸 ماسح</button>
+          <button class="btn br" id="bS2" style="display:none" onclick="spScan()">❌ إيقاف</button></div>
+        </div>
+        <div class="cb">
+          <div id="reader"></div>
+          <div class="row"><input class="inp" id="mN" placeholder="اسم المادة *"><input class="inp" id="mC" placeholder="الكود"></div>
+          <div class="row">
+            <input class="inp" id="mS" placeholder="المزود">
+            <select class="inp" id="mSD" onchange="document.getElementById('mS').value=this.value"><option value="">— مزود موجود —</option></select>
+            <select class="inp" id="mCT"><option value="">— الفئة —</option></select>
+          </div>
+          <div class="row">
+            <input class="inp" id="mB" type="number" placeholder="سعر الشراء" min="0" step="0.01">
+            <input class="inp" id="mSP" type="number" placeholder="سعر البيع" min="0" step="0.01">
+            <input class="inp" id="mMN" type="number" placeholder="حد أدنى" min="0" style="max-width:85px">
+            <input class="inp" id="mU" placeholder="الوحدة" style="max-width:85px">
+          </div>
+          <button class="btn bb" onclick="addM()">➕ إضافة مادة</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct">📋 قائمة المواد</span></div>
+        <div class="cb">
+          <div class="chips" id="chips"></div>
+          <div style="display:flex;gap:7px;margin-bottom:10px">
+            <input class="inp" id="SR" placeholder="🔍 بحث..." oninput="rT()">
+            <select class="inp" id="SF" onchange="rT()" style="max-width:120px"><option value="">كل المزودين</option></select>
+            <button class="btn bgh" onclick="rstS()">مسح</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+            <input type="file" id="FX" accept=".xlsx" style="display:none" onchange="impX(event)">
+            <button class="btn bgr" onclick="document.getElementById('FX').click()">📥 Import</button>
+            <button class="btn bgr" onclick="expX()">📤 Export</button>
+            <button class="btn bgr" onclick="doBk()">💾 Backup</button>
+            <button class="btn bgr" onclick="doRs()">🔄 Restore</button>
+          </div>
+          <div class="tw"><table>
+            <thead><tr><th>الكود</th><th>الاسم</th><th>الفئة</th><th>المزود</th><th>الوحدة</th><th>الكمية</th><th>س.بيع</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+            <tbody id="TB"></tbody>
+          </table></div>
+          <button class="btn bg bfull" onclick="opM()">📑 صفحة النواقص</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pn" id="pn-pri">
+      <div class="card"><div class="ch"><span class="ct">💰 إدارة الأسعار</span></div>
+        <div class="cb">
+          <div style="display:flex;gap:7px;margin-bottom:10px"><input class="inp" id="PS" placeholder="🔍 بحث..." oninput="rP()"></div>
+          <div class="tw"><table><thead><tr><th>الاسم</th><th>الفئة</th><th>المزود</th><th>سعر الشراء</th><th>سعر البيع</th><th>هامش الربح</th></tr></thead><tbody id="PT"></tbody></table></div>
+        </div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">📈 ملخص مالي</span></div><div class="cb" id="PF"></div></div>
+    </div>
+
+    <div class="pn" id="pn-cli">
+      <div class="card"><div class="ch"><span class="ct">👥 إضافة زبون</span></div>
+        <div class="cb">
+          <div class="row"><input class="inp" id="cN" placeholder="اسم الزبون *"><input class="inp" id="cP" placeholder="الهاتف"></div>
+          <div class="row"><input class="inp" id="cA" placeholder="العنوان"><input class="inp" id="cO" placeholder="ملاحظات"><button class="btn bb" onclick="addC()">➕ إضافة</button></div>
+        </div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">📋 قائمة الزبائن</span></div>
+        <div class="cb">
+          <div style="display:flex;gap:7px;margin-bottom:10px"><input class="inp" id="CS" placeholder="🔍 بحث..." oninput="rC()"></div>
+          <div id="CL"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pn" id="pn-inv2">
+      <div class="card">
+        <div class="ch"><span class="ct">🧾 إنشاء فاتورة</span><button class="btn bb" onclick="nwInv()">+ جديدة</button></div>
+        <div class="cb">
+          <div class="row"><select class="inp" id="IC"><option value="">— اختر زبون —</option></select><input class="inp" id="ID" type="date"></div>
+          <div class="row"><select class="inp" id="IP2"><option value="">— اختر مادة —</option></select><input class="inp" id="IQ" type="number" value="1" min="1" style="max-width:75px"><button class="btn bg" onclick="addL()">➕</button></div>
+          <div id="IL"></div>
+          <div class="itot"><span style="font-size:12px;font-weight:600;color:#475569">المجموع الكلي</span><span style="font-size:20px;font-weight:900;color:#3d5af1" id="IT">0.00 د.ت</span></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn bb" onclick="svInv()" style="flex:1">💾 حفظ</button>
+            <button class="btn br" onclick="pdInv()" style="flex:1">📄 PDF</button>
+          </div>
+        </div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">📂 الفواتير المحفوظة</span></div>
+        <div class="cb"><div class="tw"><table><thead><tr><th>رقم</th><th>الزبون</th><th>التاريخ</th><th>المجموع</th><th>إجراءات</th></tr></thead><tbody id="IVT"></tbody></table></div></div>
+      </div>
+    </div>
+
+    <div class="pn" id="pn-rep">
+      <div class="sg" style="grid-template-columns:repeat(3,1fr)">
+        <div class="sc"><div class="sl">إجمالي الفواتير</div><div class="sv" id="r1">0</div></div>
+        <div class="sc"><div class="sl">إجمالي المبيعات</div><div class="sv svg" id="r2">0</div></div>
+        <div class="sc"><div class="sl">صافي الربح</div><div class="sv svc" id="r3">0</div></div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">🏆 أكثر المواد مبيعاً</span></div><div class="cb" id="RS"></div></div>
+      <div class="card"><div class="ch"><span class="ct">📦 المخزون حسب الفئة</span></div><div class="cb" id="RC"></div></div>
+      <div class="card"><div class="ch"><span class="ct">👥 أكثر الزبائن شراءً</span></div><div class="cb" id="RL"></div></div>
+    </div>
+
+    <div class="pn" id="pn-alt">
+      <div class="card"><div class="ch"><span class="ct">⚠️ تنبيهات المخزون</span></div>
+        <div class="cb"><div class="tw"><table><thead><tr><th>الاسم</th><th>الفئة</th><th>المزود</th><th>الكمية</th><th>الحد الأدنى</th><th>الحالة</th></tr></thead><tbody id="AT"></tbody></table></div></div>
+      </div>
+    </div>
+
+    <div class="pn" id="pn-cfg">
+      <div class="card"><div class="ch"><span class="ct">🏪 اسم المحل</span></div>
+        <div class="cb"><div class="row"><input class="inp" id="SI" placeholder="اسم المحل"><button class="btn bb" onclick="svName()">💾 حفظ</button></div></div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">🏷️ الفئات</span></div>
+        <div class="cb">
+          <div class="row">
+            <input class="inp" id="CN" placeholder="اسم الفئة">
+            <select class="inp" id="CC" style="max-width:120px">
+              <option value="#3d5af1">🔵 أزرق</option><option value="#22c55e">🟢 أخضر</option>
+              <option value="#ef4444">🔴 أحمر</option><option value="#f59e0b">🟡 أصفر</option>
+              <option value="#06b6d4">🩵 سماوي</option><option value="#8b5cf6">🟣 بنفسجي</option>
+            </select>
+            <button class="btn bb" onclick="addCat()">➕</button>
+          </div>
+          <div id="CTL"></div>
+        </div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">🔔 الحد الأدنى الافتراضي</span></div>
+        <div class="cb"><div class="row"><input class="inp" id="DM" type="number" value="5" min="0" style="max-width:120px"><button class="btn bb" onclick="svDM()">💾 حفظ</button></div></div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">🔑 الأمان والبيانات</span></div>
+        <div class="cb" style="display:flex;flex-wrap:wrap;gap:7px">
+          <button class="btn bgr" onclick="chgPass()">🔑 تغيير كلمة السر</button>
+          <input type="file" id="FX2" accept=".xlsx" style="display:none" onchange="impX(event)">
+          <button class="btn bgr" onclick="document.getElementById('FX2').click()">📥 Import</button>
+          <button class="btn bgr" onclick="expX()">📤 Export</button>
+          <button class="btn bgr" onclick="doBk()">💾 Backup</button>
+          <button class="btn bgr" onclick="doRs()">🔄 Restore</button>
+          <button class="btn br" onclick="clrAll()">🗑️ مسح الكل</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="PM">
+  <div class="mtop">
+    <button class="btn bgh" onclick="clM()">← رجوع</button>
+    <span style="flex:1;font-size:14px;font-weight:700">📑 قائمة النواقص</span>
+    <select class="inp" id="MS" onchange="rM()" style="max-width:130px"><option value="">كل المزودين</option></select>
+  </div>
+  <div style="display:flex;gap:7px;padding:12px 14px;flex-wrap:wrap">
+    <button class="btn br" onclick="mPDF()">📄 PDF</button>
+    <button class="btn bg" onclick="mWA()">📱 واتساب</button>
+  </div>
+  <div id="PA">
+    <div class="ph">
+      <div><div class="pshop" id="pSH"></div><div style="font-size:11px;color:#666" id="pDT"></div></div>
+      <img id="pLG" class="plogo" src="">
+    </div>
+    <div class="pban">📋 قائمة طلبات المواد الناقصة</div>
+    <div class="psup" id="pSP"></div>
+    <table class="ptbl"><thead><tr><th>المادة</th><th>الكود</th><th>الفئة</th><th>الكمية</th></tr></thead>
+    <tbody id=
